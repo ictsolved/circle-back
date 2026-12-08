@@ -29,7 +29,8 @@ and Lucide icons, served by GitHub Pages.
   licences that allow commercial use. Fonts are self-hosted.
 - The one third-party script is Cloudflare Web Analytics (`src/lib/site.ts`), exactly as issued.
 - Structured data states only what the page shows.
-- The posting tool is mentioned on the privacy and terms pages only. No page carries a credits list;
+- Links in running text are underlined. A link on its own is underlined on hover and keyboard focus.
+- The posting tool is mentioned on the privacy page only. No page carries a credits list;
   licence texts that must ship with fonts and icons are in `public/licences.txt`.
 - Tests sit beside the code.
 - Commits are conventional (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), one concern each, lowercase
