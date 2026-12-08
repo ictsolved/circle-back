@@ -8,7 +8,7 @@ function message(link: HTMLAnchorElement): HTMLElement {
   box.textContent = 'The player did not load.';
   const fallback = document.createElement('a');
   fallback.href = link.href;
-  fallback.className = 'font-bold underline';
+  fallback.className = 'quiet-link font-bold';
   fallback.textContent = 'Watch on YouTube';
   box.append(fallback);
   return box;

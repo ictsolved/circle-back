@@ -18,7 +18,7 @@ const icons = { youtube: SquarePlay, instagram: Camera, facebook: ThumbsUp, tikt
               <a
                 href={link.url}
                 rel="me noopener"
-                class="flex min-h-16 items-center gap-3 rounded-md bg-desk-deep px-4 font-display text-lg font-bold hover:underline"
+                class="flex min-h-16 items-center gap-3 rounded-md bg-desk-deep px-4 font-display text-lg font-bold hover:underline focus-visible:underline"
               >
                 <Icon size={24} aria-hidden="true" />
                 {link.name}
@@ -30,8 +30,8 @@ const icons = { youtube: SquarePlay, instagram: Camera, facebook: ThumbsUp, tikt
     </ul>
     <nav aria-label="Legal" class="mt-10 text-sm">
       <ul class="flex gap-6">
-        <li><a href="/privacy/" class="inline-flex min-h-11 items-center underline">Privacy</a></li>
-        <li><a href="/terms/" class="inline-flex min-h-11 items-center underline">Terms</a></li>
+        <li><a href="/privacy/" class="quiet-link inline-flex min-h-11 items-center">Privacy</a></li>
+        <li><a href="/terms/" class="quiet-link inline-flex min-h-11 items-center">Terms</a></li>
       </ul>
     </nav>
   </div>

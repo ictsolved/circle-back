@@ -19,7 +19,7 @@ const sections = pages.filter((page) => ['Episodes', 'Cast', 'About'].includes(p
               <a
                 href={page.path}
                 aria-current={path === page.path ? 'page' : undefined}
-                class="flex min-h-11 items-center rounded-sm px-2 text-sm font-bold underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-[length:var(--focus-width)] sm:px-3 sm:text-base"
+                class="flex min-h-11 items-center rounded-sm px-2 text-sm font-bold underline-offset-8 hover:underline focus-visible:underline aria-[current]:underline aria-[current]:decoration-[length:var(--focus-width)] sm:px-3 sm:text-base"
               >
                 {page.name}
               </a>

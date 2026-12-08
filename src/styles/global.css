@@ -72,15 +72,17 @@
     box-shadow: var(--shadow-card);
   }
 
+  /* A link standing on its own. Links inside running text (.prose-page) are always underlined. */
   .link {
     color: var(--color-accent);
     font-weight: 600;
-    text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
-  .link:hover {
-    text-decoration-thickness: 2px;
+  .link:is(:hover, :focus-visible),
+  .quiet-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   /* The wall behind the cast: the show's amber light, brightest where the people stand. */
