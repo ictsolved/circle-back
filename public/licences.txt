@@ -1,4 +1,13 @@
-Licences of the fonts and icons this site ships.
+Licences of the fonts and icons this site ships, and of the music in the episodes.
+
+========================================================================
+Music
+========================================================================
+
+"Carefree", "Local Forecast - Elevator", "Sneaky Snitch" and "Wallpaper" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
 
 ========================================================================
 Bricolage Grotesque
