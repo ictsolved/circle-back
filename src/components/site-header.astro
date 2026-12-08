@@ -1,0 +1,32 @@
+---
+import { pages } from '../lib/site.ts';
+
+const path = Astro.url.pathname;
+const sections = pages.filter((page) => ['Episodes', 'Cast', 'About'].includes(page.name));
+---
+
+<header class="bg-wall-edge">
+  <div class="shell flex flex-wrap items-center justify-between gap-x-2 py-2">
+    <a href="/" class="flex min-h-12 items-center gap-2 font-display text-lg font-extrabold sm:text-xl">
+      <img src="/icon.svg" alt="" width="36" height="36" class="size-8 rounded-sm sm:size-9" />
+      Circle Back
+    </a>
+    <nav aria-label="Main">
+      <ul class="flex gap-0.5 sm:gap-1">
+        {
+          sections.map((page) => (
+            <li>
+              <a
+                href={page.path}
+                aria-current={path === page.path ? 'page' : undefined}
+                class="flex min-h-11 items-center rounded-pill px-2 text-sm font-bold sm:px-3 sm:text-base hover:underline aria-[current]:bg-button aria-[current]:text-on-button"
+              >
+                {page.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

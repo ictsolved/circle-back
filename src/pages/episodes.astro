@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets';
+import EmptyEpisodes from '../components/empty-episodes.astro';
+import PageIntro from '../components/page-intro.astro';
+import VideoCard from '../components/video-card.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { videoData } from '../lib/structured-data.ts';
+import { videos } from '../lib/videos.ts';
+
+const site = Astro.site ?? Astro.url;
+// Search engines require a thumbnail on a video, so videos without one are not described.
+const described = await Promise.all(
+  videos.flatMap((video) =>
+    video.thumbnail
+      ? [
+          getImage({ src: video.thumbnail, width: 480 }).then((image) =>
+            videoData(site, { ...video, thumbnailPath: image.src }),
+          ),
+        ]
+      : [],
+  ),
+);
+---
+
+<BaseLayout
+  title="Episodes | Circle Back"
+  description="Watch Circle Back episodes: short vertical office comedy sketches, newest first, each one complete in itself."
+  breadcrumb="Episodes"
+  structuredData={described}
+>
+  <PageIntro title="Episodes">
+    Circle Back episodes are short vertical comedy sketches, each one complete in itself, so any of
+    them is a good place to start.
+  </PageIntro>
+  <div class="shell py-14 md:py-20">
+    {
+      videos.length > 0 ? (
+        // YouTube requires a player at least 200 pixels wide, hence one column on phones.
+        <ul class="mx-auto grid max-w-xs gap-x-4 gap-y-10 sm:max-w-none sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {videos.map((video) => (
+            <li>
+              <VideoCard video={video} level="h2" />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyEpisodes level="h2" />
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/player.ts';
+</script>

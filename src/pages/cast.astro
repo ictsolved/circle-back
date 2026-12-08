@@ -1,0 +1,28 @@
+---
+import CastFile from '../components/cast-file.astro';
+import PageIntro from '../components/page-intro.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { cast } from '../lib/cast.ts';
+import { characterData } from '../lib/structured-data.ts';
+
+const site = Astro.site ?? Astro.url;
+---
+
+<BaseLayout
+  title="The cast: Derek, Jess, Tom, Linda and Kevin | Circle Back"
+  description="Meet the characters of Circle Back: Derek the manager, Jess the senior developer, Tom the intern, Linda from HR and Kevin from sales."
+  breadcrumb="Cast"
+  structuredData={[characterData(site, cast)]}
+>
+  <PageIntro title="The cast">
+    The cast of Circle Back is five coworkers: Derek, Jess, Tom, Linda and Kevin. Press the button on
+    a file to see how that one takes the news.
+  </PageIntro>
+  <div class="shell flex flex-col gap-20 py-14 md:gap-28 md:py-24">
+    {cast.map((member, index) => <CastFile member={member} flipped={index % 2 === 1} />)}
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/reactions.ts';
+</script>

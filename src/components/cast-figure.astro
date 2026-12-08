@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { CastMember } from '../lib/cast.ts';
+
+interface Props {
+  member: CastMember;
+  alt: string;
+  sizes: string;
+  // The extra frames the page animates between.
+  frames?: ('blink' | 'react')[];
+  priority?: boolean;
+}
+
+const { member, alt, sizes, frames = [], priority = false } = Astro.props;
+const widths = [160, 325, 480, 650];
+const loading = priority ? 'eager' : 'lazy';
+---
+
+<div class="figure">
+  <Image
+    src={member.art.rest}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={loading}
+    class="frame-rest"
+  />
+  {
+    frames.map((frame) => (
+      <Image
+        src={member.art[frame]}
+        alt=""
+        widths={widths}
+        sizes={sizes}
+        loading={loading}
+        class={`frame-over frame-${frame}`}
+      />
+    ))
+  }
+</div>

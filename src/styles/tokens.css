@@ -1,0 +1,65 @@
+/* The only place colour, spacing, radius and type values are written. */
+@theme {
+  --color-*: initial;
+  --color-page: light-dark(#fbf3e2, #1b1512);
+  --color-surface: light-dark(#fffbf2, #271e19);
+  --color-sunk: light-dark(#f4e8cf, #140f0d);
+  --color-ink: light-dark(#2b2220, #f7ead2);
+  --color-muted: light-dark(#64534a, #c8b49e);
+  --color-line: light-dark(#e2cfab, #46362b);
+  --color-accent: light-dark(#8a4710, #f2c566);
+  --color-button: light-dark(#2b2220, #f0c15a);
+  --color-on-button: light-dark(#fdf1d8, #231a14);
+  --color-focus: light-dark(#173f78, #ffe19a);
+  --color-wall-glow: light-dark(#f3c75f, #6d4620);
+  --color-wall: light-dark(#e8a840, #4a2f1a);
+  --color-wall-edge: light-dark(#d58f37, #2a1c13);
+  --color-ring: light-dark(#fbe3aa, #a9752f);
+  --color-desk: light-dark(#6e4630, #3b261a);
+  --color-desk-deep: light-dark(#553524, #2a1a11);
+  --color-desk-edge: light-dark(#eab65c, #b07c33);
+  --color-on-desk: #fdf0d6;
+  --color-on-desk-muted: #e8d2b0;
+  --color-focus-desk: #ffe19a;
+  --color-derek: light-dark(#a9c2e2, #34506f);
+  --color-jess: light-dark(#a8cdc4, #2c4d46);
+  --color-tom: light-dark(#f5d28a, #6a4d19);
+  --color-linda: light-dark(#f3b3a0, #70362a);
+  --color-kevin: light-dark(#b6c0dc, #46537c);
+  --color-player: #16100e;
+  --color-on-player: #fdf0d6;
+  --color-shadow: light-dark(rgb(74 45 20 / 18%), rgb(0 0 0 / 45%));
+
+  --spacing: 0.25rem;
+  --container-page: 72rem;
+  --container-prose: 42rem;
+
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1.25rem 2.5rem -1.25rem var(--color-shadow);
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --text-lg--line-height: 1.55;
+  --text-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-xl--line-height: 1.2;
+  --text-2xl: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
+  --text-2xl--line-height: 1.08;
+  --text-3xl: clamp(2.6rem, 1.9rem + 3vw, 4.5rem);
+  --text-3xl--line-height: 1;
+  --text-hero: clamp(5rem, 2rem + 13vw, 9rem);
+  --text-hero--line-height: 0.88;
+
+  --focus-width: 3px;
+  --desk-edge-height: 0.625rem;
+}

@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { Calendar, SquarePlay } from '@lucide/astro';
+import { cast } from '../lib/cast.ts';
+import { rooms } from '../lib/office.ts';
+import { youtubeUrl } from '../lib/site.ts';
+
+interface Props {
+  level: 'h2' | 'h3';
+}
+
+const { level: Heading } = Astro.props;
+const scene = rooms.find((room) => room.name === 'The meeting room');
+const attendees = new Intl.ListFormat('en-GB').format(cast.map((member) => member.name));
+const invite = [
+  ['What', 'A new office comedy short'],
+  ['When', 'One a day'],
+  ['Where', 'YouTube Shorts'],
+  ['Who', attendees],
+];
+---
+
+<div class="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-14">
+  <div class="rounded-lg border border-line bg-surface p-6 shadow-card md:p-10">
+    <p class="flex items-center gap-2 text-sm font-bold text-accent">
+      <Calendar size={18} aria-hidden="true" /> Meeting invite
+    </p>
+    <Heading class="mt-3 text-2xl">The first episode is still in the meeting room</Heading>
+    <p class="mt-3 text-muted">
+      There is nothing to play here yet. Follow the show and the first one will find you.
+    </p>
+    <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y border-line py-5">
+      {
+        invite.map(([term, detail]) => (
+          <>
+            <dt class="font-bold">{term}</dt>
+            <dd class="text-muted">{detail}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <a href={youtubeUrl} class="button mt-6">
+      <SquarePlay size={20} aria-hidden="true" /> Accept: follow on YouTube
+    </a>
+  </div>
+  {
+    scene && (
+      <div class="phone mx-auto w-full max-w-64 md:rotate-2">
+        <Image
+          src={scene.image}
+          alt={scene.alt}
+          widths={[270, 540, 720]}
+          sizes="17rem"
+          class="h-auto w-full"
+        />
+      </div>
+    )
+  }
+</div>

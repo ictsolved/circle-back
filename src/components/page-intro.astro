@@ -1,0 +1,17 @@
+---
+import Ring from './ring.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="wall border-b-[length:var(--desk-edge-height)] border-desk-edge">
+  <Ring class="-top-16 right-[8%] hidden size-96 md:block" />
+  <div class="shell py-14 md:py-20">
+    <h1 class="text-3xl">{title}</h1>
+    <p class="mt-5 max-w-prose text-lg font-medium"><slot /></p>
+  </div>
+</div>

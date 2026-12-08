@@ -1,0 +1,82 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import SiteFooter from '../components/site-footer.astro';
+import SiteHeader from '../components/site-header.astro';
+import { analyticsSnippet, siteName } from '../lib/site.ts';
+import {
+  breadcrumbData,
+  type JsonLd,
+  serialiseJsonLd,
+  seriesData,
+} from '../lib/structured-data.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  // The name used in breadcrumbs; the home page and the 404 page have none.
+  breadcrumb?: string;
+  structuredData?: JsonLd[];
+  indexed?: boolean;
+}
+
+const { title, description, breadcrumb, structuredData = [], indexed = true } = Astro.props;
+const site = Astro.site ?? Astro.url;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site).href;
+const image = new URL('/og.png', site).href;
+const imageAlt = 'The five characters of Circle Back standing behind a desk on an amber wall';
+const jsonLd = serialiseJsonLd([
+  ...seriesData(site),
+  ...(breadcrumb ? [breadcrumbData(site, breadcrumb, path)] : []),
+  ...structuredData,
+]);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- The browser chrome cannot read CSS variables: these repeat the wall's edge colour. -->
+    <meta name="theme-color" content="#d58f37" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2a1c13" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#main" class="button sr-only z-10 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+      Skip to content
+    </a>
+    <SiteHeader />
+    <main id="main" class="grow">
+      <slot />
+    </main>
+    <SiteFooter />
+    <Fragment set:html={analyticsSnippet} />
+  </body>
+</html>

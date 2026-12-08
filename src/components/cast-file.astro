@@ -1,0 +1,60 @@
+---
+import type { CastMember } from '../lib/cast.ts';
+import CastFigure from './cast-figure.astro';
+import Ring from './ring.astro';
+
+interface Props {
+  member: CastMember;
+  flipped: boolean;
+}
+
+const { member, flipped } = Astro.props;
+const facts = [
+  ['Known for', member.habit],
+  ...(member.catchphrase ? [['Says', `“${member.catchphrase}”`]] : []),
+  ['Spotted with', member.carries],
+];
+---
+
+<article
+  id={member.id}
+  data-who={member.id}
+  class="grid items-center gap-8 md:grid-cols-12 md:gap-14"
+>
+  <div class:list={['md:col-span-5', flipped && 'md:order-last']}>
+    <div class="portrait portrait-tall mx-auto max-w-sm">
+      <Ring class="top-[4%] left-[8%] size-[84%]" />
+      <CastFigure
+        member={member}
+        alt={member.look}
+        sizes="(min-width: 48rem) 20rem, 75vw"
+        frames={['react']}
+      />
+    </div>
+  </div>
+  <div class="md:col-span-7">
+    <h2 class="text-3xl">{member.name}</h2>
+    <p class="mt-2 font-display text-xl font-bold text-accent">{member.job}, {member.age}</p>
+    <p class="mt-5 text-lg">{member.intro}</p>
+    <dl class="mt-6 divide-y divide-line border-y border-line">
+      {
+        facts.map(([term, detail]) => (
+          <div class="grid gap-x-6 py-3 sm:grid-cols-[9rem_1fr]">
+            <dt class="font-bold">{term}</dt>
+            <dd class="text-muted">{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <button
+      type="button"
+      class="button button-quiet mt-6"
+      aria-pressed="false"
+      data-react={member.reaction}
+      hidden
+    >
+      {member.prompt}
+    </button>
+    <p class="mt-2 min-h-7 text-muted italic" role="status" data-reaction-status></p>
+  </div>
+</article>

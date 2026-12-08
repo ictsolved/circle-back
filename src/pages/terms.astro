@@ -1,0 +1,56 @@
+---
+import PageIntro from '../components/page-intro.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { handle } from '../lib/site.ts';
+---
+
+<BaseLayout
+  title="Terms of use | Circle Back"
+  description="The terms for using the Circle Back website, watching its videos and the owner's private Circle Back posting app."
+  breadcrumb="Terms"
+>
+  <PageIntro title="Terms of use">
+    These terms cover the Circle Back website and the Circle Back posting app. By using the site you
+    accept them.
+  </PageIntro>
+  <div class="shell py-6 pb-16">
+    <div class="prose-page max-w-prose">
+      <h2>The show and its artwork</h2>
+      <p>
+        Circle Back, its characters and its artwork belong to the show's owner. You are welcome to
+        link to the site and to share episodes with the sharing tools of the platforms they are on.
+        Ask before reusing the artwork or videos anywhere else.
+      </p>
+      <h2>Comedy, not fact</h2>
+      <p>
+        Circle Back is fiction and parody. Its characters are invented. Real companies, products or
+        people may be mentioned in jokes; that implies no affiliation with them and no endorsement
+        by them.
+      </p>
+      <h2>Videos and other services</h2>
+      <p>
+        Videos play through YouTube's player. Watching them is subject to the
+        <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Other sites linked
+        from here have their own terms. The <a href="/privacy/">privacy policy</a> says what data is
+        involved.
+      </p>
+      <h2>The Circle Back posting app</h2>
+      <p>
+        The app is a private tool for the show's owner to upload the show's own videos. No one else
+        may use it, and it is not offered as a service.
+      </p>
+      <h2>No warranty</h2>
+      <p>
+        The site is provided as it is, free of charge, with no promise that it is always available or
+        free of mistakes. As far as the law allows, the owner is not liable for loss arising from its
+        use.
+      </p>
+      <h2>Changes and contact</h2>
+      <p>
+        The version on this page is the one in force. To get in touch, send a message to {handle} on
+        <a href="https://www.instagram.com/circlebackoffice/">Instagram</a> or
+        <a href="https://www.facebook.com/circlebackoffice">Facebook</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

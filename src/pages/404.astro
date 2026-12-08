@@ -1,0 +1,28 @@
+---
+import CastFigure from '../components/cast-figure.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { cast } from '../lib/cast.ts';
+
+const jess = cast.find((member) => member.id === 'jess');
+---
+
+<BaseLayout
+  title="Page not found | Circle Back"
+  description="This page does not exist on the Circle Back website."
+  indexed={false}
+>
+  <div class="wall">
+    <div class="shell grid items-end gap-6 pt-14 md:grid-cols-2">
+      <div class="md:self-center md:pb-14">
+        <h1 class="text-3xl">404: not on the agenda</h1>
+        <p class="mt-5 max-w-md text-lg font-medium">
+          This page does not exist. Jess has checked, and she would like it noted that it was not her.
+        </p>
+        <a href="/" class="button mt-7">Back to the home page</a>
+      </div>
+      <div class="mx-auto w-full max-w-72 overflow-hidden pb-0 [&_.figure]:-mb-[30%]">
+        {jess && <CastFigure member={{ ...jess, art: { ...jess.art, rest: jess.art.react } }} alt="Jess, unimpressed" sizes="18rem" priority />}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
