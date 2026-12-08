@@ -12,14 +12,14 @@ const sections = pages.filter((page) => ['Episodes', 'Cast', 'About'].includes(p
       Circle Back
     </a>
     <nav aria-label="Main">
-      <ul class="flex gap-0.5 sm:gap-1">
+      <ul class="-mx-2 flex gap-0.5 sm:-mx-3 sm:gap-1">
         {
           sections.map((page) => (
             <li>
               <a
                 href={page.path}
                 aria-current={path === page.path ? 'page' : undefined}
-                class="flex min-h-11 items-center rounded-pill px-2 text-sm font-bold sm:px-3 sm:text-base hover:underline aria-[current]:bg-button aria-[current]:text-on-button"
+                class="flex min-h-11 items-center rounded-sm px-2 text-sm font-bold underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-[length:var(--focus-width)] sm:px-3 sm:text-base"
               >
                 {page.name}
               </a>
