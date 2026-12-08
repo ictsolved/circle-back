@@ -33,7 +33,7 @@ export const questions: readonly Question[] = [
   {
     question: 'How long is an episode?',
     answer:
-      'A sketch runs 20 to 60 seconds. A POV short runs 7 to 15 seconds and is made to loop. Every episode is vertical and stands alone, so you can start anywhere.',
+      'Short: from a few seconds to about a minute. Every episode is vertical and stands alone, so you can start anywhere.',
   },
   {
     question: 'What does "circle back" mean?',
