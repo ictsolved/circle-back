@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Circle Back</title>
+  <clipPath id="tile"><rect width="32" height="32" rx="6"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="32" height="32" fill="#e8a63f"/>
+    <path fill="#3d2b28" d="M-1 33V17C-1 8 5 3 16 3s17 5 17 14v16z"/>
+    <path fill="#f1cca8" d="M4 9h24v11c0 6-6 10-12 10S4 26 4 20z"/>
+    <path fill="#f1cca8" d="M12 29h8v3h-8z"/>
+    <path fill="#4f7a74" d="M8 32l3-3 4 3zM24 32l-3-3-4 3z"/>
+    <path fill="none" stroke="#1f1817" stroke-width="1.700" stroke-linecap="round" d="M6.500 13q3-1.800 7-.700M18.500 11q3.500-2.200 7-.500"/>
+    <path fill="#fffaf2" d="M7 18h7v1h-1v1H8v-1H7zM18 18h7v1h-1v1h-5v-1h-1z"/>
+    <path fill="#1f1817" d="M7 17h7v1H7zM18 17h7v1h-7zM9 18h3v2H9zM20 18h3v2h-3z"/>
+    <path fill="#2b2422" d="M6 15h8v1H6zM5 16h1v5H5zM14 16h1v5h-1zM6 21h8v1H6zM18 15h8v1h-8zM17 16h1v5h-1zM26 16h1v5h-1zM18 21h8v1h-8zM15 17h2v1h-2z"/>
+    <path fill="#5a2a22" d="M13 26h5v1h-5zM18 25h2v1h-2z"/>
+  </g>
+</svg>
