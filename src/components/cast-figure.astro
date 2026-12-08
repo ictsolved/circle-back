@@ -32,7 +32,9 @@ const loading = priority ? 'eager' : 'lazy';
         alt=""
         widths={widths}
         sizes={sizes}
-        loading={loading}
+        loading="lazy"
+        fetchpriority="low"
+        decoding="sync"
         class={`frame-over frame-${frame}`}
       />
     ))

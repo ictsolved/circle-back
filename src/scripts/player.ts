@@ -34,13 +34,19 @@ function play(link: HTMLAnchorElement, holder: HTMLElement): void {
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   // YouTube refuses to play in a frame that sends no referrer.
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.style.opacity = '0';
   const timer = window.setTimeout(() => holder.replaceChildren(message(link)), loadLimitMs);
   frame.addEventListener('load', () => {
     window.clearTimeout(timer);
+    frame.style.opacity = '';
+    link.remove();
     loading.remove();
+    frame.focus();
   });
-  holder.replaceChildren(loading, frame);
-  frame.focus();
+  // The thumbnail stays behind the spinner until the player is ready, so nothing flashes.
+  link.inert = true;
+  link.querySelector('span')?.remove();
+  holder.append(loading, frame);
 }
 
 for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-video]')) {
