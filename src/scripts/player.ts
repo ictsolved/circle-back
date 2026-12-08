@@ -16,7 +16,7 @@ function message(link: HTMLAnchorElement): HTMLElement {
 
 function loadingIndicator(): HTMLElement {
   const box = document.createElement('div');
-  box.className = 'flex items-center justify-center';
+  box.className = 'flex items-center justify-center bg-player/60';
   box.setAttribute('role', 'status');
   box.innerHTML = '<span class="spinner"></span><span class="sr-only">Loading the video</span>';
   return box;
