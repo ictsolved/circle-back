@@ -71,7 +71,7 @@ export const cast: readonly CastMember[] = [
     habit: 'Saying yes to everything.',
     carries: 'A blue notebook, a red lanyard and a polo one size too big.',
     prompt: 'Mention production',
-    reaction: 'Tom looks very worried.',
+    reaction: 'Tom looks worried.',
     art: { rest: tomRest, blink: tomBlink, react: tomReact },
   },
   {
