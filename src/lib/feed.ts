@@ -6,8 +6,8 @@ export interface Video {
   publishedAt: string;
 }
 
-// The channel holds only this show's episodes under this title, so anything else is not listed.
-const episodeTitlePrefix = 'Circle Back |';
+// An episode's description carries the show's hashtag, so a video without it is not listed.
+const episodeHashtag = /#CircleBack(?!\w)/i;
 
 const videoIdPattern = /^[\w-]{11}$/;
 
@@ -16,12 +16,21 @@ function textOf(record: Record<string, unknown>, key: string): string {
   return typeof value === 'string' ? value : '';
 }
 
+function descriptionOf(entry: Record<string, unknown>): string {
+  const group = entry['media:group'];
+  return typeof group === 'object' && group !== null
+    ? textOf(group as Record<string, unknown>, 'media:description')
+    : '';
+}
+
 function toVideo(entry: Record<string, unknown>): Video | undefined {
   const id = textOf(entry, 'yt:videoId');
   const title = textOf(entry, 'title');
   const publishedAt = textOf(entry, 'published');
   const isValid = videoIdPattern.test(id) && !Number.isNaN(Date.parse(publishedAt));
-  return isValid && title.startsWith(episodeTitlePrefix) ? { id, title, publishedAt } : undefined;
+  return isValid && episodeHashtag.test(descriptionOf(entry))
+    ? { id, title, publishedAt }
+    : undefined;
 }
 
 export function parseFeed(xml: string): Video[] {

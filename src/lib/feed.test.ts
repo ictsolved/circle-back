@@ -1,21 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { mergeVideos, parseFeed } from './feed.ts';
 
-const entry = (id: string, title: string, published: string) =>
-  `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${published}</published></entry>`;
+const entry = (id: string, title: string, published: string, description = '#CircleBack') =>
+  `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${published}</published><media:group><media:description>${description}</media:description></media:group></entry>`;
 
 const feed = (entries: string) =>
   `<?xml version="1.0"?><feed xmlns:yt="y"><title>Circle Back</title>${entries}</feed>`;
 
 describe('parseFeed', () => {
   it('reads a single episode with an escaped title', () => {
-    const xml = feed(
-      entry('abcdefghijk', 'Circle Back | Ep 1: Q&amp;A', '2030-01-02T17:00:00+00:00'),
-    );
+    const xml = feed(entry('abcdefghijk', 'Ep 1: Q&amp;A', '2030-01-02T17:00:00+00:00'));
     expect(parseFeed(xml)).toEqual([
       {
         id: 'abcdefghijk',
-        title: 'Circle Back | Ep 1: Q&A',
+        title: 'Ep 1: Q&A',
         publishedAt: '2030-01-02T17:00:00+00:00',
       },
     ]);
@@ -26,12 +24,14 @@ describe('parseFeed', () => {
   });
 
   it('leaves out videos that are not episodes of the show', () => {
-    const xml = feed(entry('abcdefghijk', 'Holiday clip', '2020-07-20T00:00:00+00:00'));
+    const xml = feed(
+      entry('abcdefghijk', 'Holiday clip', '2020-07-20T00:00:00+00:00', 'Beach #Holiday'),
+    );
     expect(parseFeed(xml)).toEqual([]);
   });
 
   it('leaves out entries with a malformed id', () => {
-    const xml = feed(entry('../../etc', 'Circle Back | Ep 1: A', '2030-01-02T17:00:00+00:00'));
+    const xml = feed(entry('../../etc', 'Ep 1: A', '2030-01-02T17:00:00+00:00'));
     expect(parseFeed(xml)).toEqual([]);
   });
 
