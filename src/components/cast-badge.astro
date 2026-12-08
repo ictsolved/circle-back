@@ -9,10 +9,15 @@ interface Props {
 const { member } = Astro.props;
 ---
 
-<a href={`/cast/#${member.id}`} class="badge-link block h-full rounded-lg" data-who={member.id}>
+<a href={`/cast/#${member.id}`} class="badge-link block h-full rounded-lg" data-who={member.id} data-lively>
   <span class="badge">
     <span class="portrait block">
-      <CastFigure member={member} alt="" sizes="(min-width: 64rem) 13rem, 45vw" />
+      <CastFigure
+        member={member}
+        alt=""
+        sizes="(min-width: 64rem) 13rem, 45vw"
+        frames={['blink']}
+      />
     </span>
     <span class="mt-3 block text-center font-display text-xl font-extrabold">{member.name}</span>
     <span class="block text-center text-sm text-muted">{member.job}</span>

@@ -1,9 +1,14 @@
 ---
-import CastFigure from '../components/cast-figure.astro';
+import RingedPortrait from '../components/ringed-portrait.astro';
 import BaseLayout from '../layouts/base-layout.astro';
-import { cast } from '../lib/cast.ts';
+import { castMember } from '../lib/cast.ts';
 
-const jess = cast.find((member) => member.id === 'jess');
+const jess = castMember('jess');
+const unimpressed = {
+  ...jess,
+  look: 'Jess, unimpressed',
+  art: { ...jess.art, rest: jess.art.react },
+};
 ---
 
 <BaseLayout
@@ -11,7 +16,7 @@ const jess = cast.find((member) => member.id === 'jess');
   description="This page does not exist on the Circle Back website."
   indexed={false}
 >
-  <div class="wall">
+  <div class="wall border-b-[length:var(--desk-edge-height)] border-desk-edge">
     <div class="shell grid items-end gap-6 pt-14 md:grid-cols-2">
       <div class="md:self-center md:pb-14">
         <h1 class="text-3xl">404: not on the agenda</h1>
@@ -20,9 +25,7 @@ const jess = cast.find((member) => member.id === 'jess');
         </p>
         <a href="/" class="button mt-7">Back to the home page</a>
       </div>
-      <div class="mx-auto w-full max-w-72 overflow-hidden pb-0 [&_.figure]:-mb-[30%]">
-        {jess && <CastFigure member={{ ...jess, art: { ...jess.art, rest: jess.art.react } }} alt="Jess, unimpressed" sizes="18rem" priority />}
-      </div>
+      <RingedPortrait member={unimpressed} class="mx-auto w-64 md:w-80" />
     </div>
   </div>
 </BaseLayout>

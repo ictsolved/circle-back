@@ -104,3 +104,11 @@ export const cast: readonly CastMember[] = [
     art: { rest: kevinRest, blink: kevinBlink, react: kevinReact },
   },
 ];
+
+export function castMember(id: CastMember['id']): CastMember {
+  const member = cast.find((candidate) => candidate.id === id);
+  if (!member) {
+    throw new Error(`No cast member called ${id}.`);
+  }
+  return member;
+}

@@ -19,16 +19,17 @@ const facts = [
 <article
   id={member.id}
   data-who={member.id}
+  data-lively-scope
   class="grid items-center gap-8 md:grid-cols-12 md:gap-14"
 >
   <div class:list={['md:col-span-5', flipped && 'md:order-last']}>
-    <div class="portrait portrait-tall mx-auto max-w-sm">
+    <div class="portrait portrait-tall mx-auto max-w-sm" data-lively>
       <Ring class="top-[4%] left-[8%] size-[84%]" />
       <CastFigure
         member={member}
         alt={member.look}
         sizes="(min-width: 48rem) 20rem, 75vw"
-        frames={['react']}
+        frames={['blink', 'react']}
       />
     </div>
   </div>

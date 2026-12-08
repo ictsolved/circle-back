@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Pause, Play, SquarePlay } from '@lucide/astro';
+import { ArrowRight, SquarePlay } from '@lucide/astro';
 import CastBadge from '../components/cast-badge.astro';
 import CastFigure from '../components/cast-figure.astro';
 import EmptyEpisodes from '../components/empty-episodes.astro';
@@ -19,7 +19,10 @@ const lineup = lineupOrder.flatMap((id) => cast.filter((member) => member.id ===
   title="Circle Back: a daily animated office comedy"
   description="Circle Back is a daily animated office comedy in short vertical episodes. Meet Derek, Jess, Tom, Linda and Kevin, and follow the show."
 >
-  <section class="wall" aria-labelledby="show-name">
+  <section
+    class="wall border-b-[length:var(--desk-edge-height)] border-desk-edge"
+    aria-labelledby="show-name"
+  >
     <div class="shell grid items-end gap-x-6 pt-8 lg:grid-cols-[2fr_3fr] xl:gap-x-10 lg:pt-16">
       <div class="lg:self-center lg:pb-12">
         <h1 id="show-name" class="text-hero">{siteName}</h1>
@@ -39,10 +42,15 @@ const lineup = lineupOrder.flatMap((id) => cast.filter((member) => member.id ===
       </div>
       <div class="relative isolate mt-10 lg:mt-0">
         <Ring class="loop-hero -top-[32%] left-[10%] aspect-square w-4/5" />
-        <ul class="lineup" aria-label="The cast of Circle Back">
+        <ul
+          class="lineup rounded-md"
+          aria-label="The cast of Circle Back"
+          tabindex="0"
+          data-lively-scope
+        >
           {
             lineup.map((member) => (
-              <li>
+              <li data-lively data-arrives>
                 <CastFigure
                   member={member}
                   alt={member.look}
@@ -54,20 +62,6 @@ const lineup = lineupOrder.flatMap((id) => cast.filter((member) => member.id ===
             ))
           }
         </ul>
-      </div>
-    </div>
-    <div class="desk on-desk relative">
-      <div class="shell flex min-h-14 items-center justify-end">
-        <button
-          type="button"
-          class="group flex min-h-11 cursor-pointer items-center gap-2 rounded-pill px-3 text-sm font-semibold text-on-desk-muted"
-          data-motion-toggle
-          hidden
-        >
-          <Pause size={16} aria-hidden="true" class="group-data-[paused=true]:hidden" />
-          <Play size={16} aria-hidden="true" class="hidden group-data-[paused=true]:block" />
-          <span>Pause motion</span>
-        </button>
       </div>
     </div>
   </section>
@@ -108,6 +102,5 @@ const lineup = lineupOrder.flatMap((id) => cast.filter((member) => member.id ===
 </BaseLayout>
 
 <script>
-  import '../scripts/motion.ts';
   import '../scripts/player.ts';
 </script>

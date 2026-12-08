@@ -35,5 +35,6 @@ and Lucide icons, served by GitHub Pages.
 - Commits are conventional (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), one concern each, lowercase
   subject.
 - `pnpm check` (lint, types, build, tests) is green before every commit.
-- WCAG 2.2 AA: full keyboard use, visible focus, and motion that respects `prefers-reduced-motion`
-  and can be paused.
+- WCAG 2.2 AA: full keyboard use and visible focus. Motion plays on arrival or on a visitor's action,
+  is at rest within 5 seconds and is off under `prefers-reduced-motion`. The cast replays its motion
+  on hover, tap and keyboard focus.

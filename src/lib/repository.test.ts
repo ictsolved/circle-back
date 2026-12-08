@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const textFile = /\.(astro|css|json|md|svg|ts|txt|webmanifest|yaml|yml)$/;
@@ -12,7 +12,7 @@ describe('repository text', () => {
       encoding: 'utf8',
     })
       .split('\n')
-      .filter((file) => textFile.test(file) && file !== 'pnpm-lock.yaml');
+      .filter((file) => textFile.test(file) && file !== 'pnpm-lock.yaml' && existsSync(file));
     const offenders = files.filter((file) => readFileSync(file, 'utf8').includes(emDash));
     expect(files.length).toBeGreaterThan(0);
     expect(offenders).toEqual([]);

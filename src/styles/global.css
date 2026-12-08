@@ -184,6 +184,10 @@
     opacity: 1;
   }
 
+  .figure[data-reacting] .frame-blink {
+    display: none;
+  }
+
   /* The reaction is opaque art over the resting frame, so the resting frame must go. */
   .figure[data-reacting] .frame-rest {
     visibility: hidden;
@@ -242,6 +246,26 @@
   .portrait-tall .figure {
     width: 82%;
     margin: 4% auto 0;
+  }
+
+  /* A cast member in the ring, framed as the profile picture is. */
+  .ringed {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+
+  .ringed .loop {
+    top: 4.75%;
+    left: 10.75%;
+    width: 78.5%;
+    height: 78.5%;
+  }
+
+  .ringed .figure {
+    width: 70%;
+    margin: 7% 0 0 15%;
   }
 
   .badge .portrait {
@@ -308,33 +332,32 @@
     transform: translateY(-6px) rotate(-1.2deg);
   }
 
-  .lineup .figure {
-    animation: breathe 4.6s ease-in-out infinite;
+  /*
+   * src/scripts/lively.ts sets data-alive. Delays included, a run ends within five seconds.
+   */
+  [data-alive] .figure {
+    animation: breathe 2s ease-in-out 2;
   }
 
-  .lineup .frame-blink {
-    animation: blink 5.3s linear infinite;
+  [data-alive] .frame-blink {
+    animation: blink 2s linear 2;
   }
 
   .lineup > li:nth-child(2n) :is(.figure, .frame-blink) {
-    animation-delay: -1.7s;
+    animation-delay: 0.35s;
   }
 
   .lineup > li:nth-child(3n) :is(.figure, .frame-blink) {
-    animation-delay: -3.1s;
+    animation-delay: 0.7s;
   }
 
-  .loop-hero {
+  :is(.loop-hero, .loop-arrive) {
     stroke-dasharray: 100;
     animation: draw 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) both;
   }
 
   .spinner {
-    animation: spin 900ms linear infinite;
-  }
-
-  [data-motion="paused"] .lineup * {
-    animation-play-state: paused;
+    animation: spin 900ms linear 5;
   }
 }
 
@@ -346,14 +369,14 @@
 
 @keyframes blink {
   0%,
-  94%,
-  97.5%,
+  60%,
+  70%,
   100% {
     opacity: 0;
   }
 
-  94.5%,
-  97% {
+  61%,
+  69% {
     opacity: 1;
   }
 }
