@@ -1,9 +1,10 @@
 ---
-import { ArrowRight, SquarePlay } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import CastBadge from '../components/cast-badge.astro';
 import CastFigure from '../components/cast-figure.astro';
 import EmptyEpisodes from '../components/empty-episodes.astro';
 import Ring from '../components/ring.astro';
+import SocialIcon from '../components/social-icon.astro';
 import VideoCard from '../components/video-card.astro';
 import BaseLayout from '../layouts/base-layout.astro';
 import { cast } from '../lib/cast.ts';
@@ -33,7 +34,7 @@ const lineup = lineupOrder.flatMap((id) => cast.filter((member) => member.id ===
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href={youtubeUrl} class="button">
-            <SquarePlay size={20} aria-hidden="true" /> Follow on YouTube
+            <SocialIcon id="youtube" size={20} /> Follow on YouTube
           </a>
           <a href="/cast/" class="button button-quiet">
             Meet the team <ArrowRight size={20} aria-hidden="true" />

@@ -1,8 +1,6 @@
 ---
-import { Camera, EighthNote, SquarePlay, ThumbsUp } from '@lucide/astro';
 import { followLinks, handle } from '../lib/site.ts';
-
-const icons = { youtube: SquarePlay, instagram: Camera, facebook: ThumbsUp, tiktok: EighthNote };
+import SocialIcon from './social-icon.astro';
 ---
 
 <footer class="desk on-desk">
@@ -11,21 +9,18 @@ const icons = { youtube: SquarePlay, instagram: Camera, facebook: ThumbsUp, tikt
     <p class="mt-2 text-on-desk-muted">{handle} everywhere.</p>
     <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
       {
-        followLinks.map((link) => {
-          const Icon = icons[link.id];
-          return (
-            <li>
-              <a
-                href={link.url}
-                rel="me noopener"
-                class="flex min-h-16 items-center gap-3 rounded-md bg-desk-deep px-4 font-display text-lg font-bold hover:underline focus-visible:underline"
-              >
-                <Icon size={24} aria-hidden="true" />
-                {link.name}
-              </a>
-            </li>
-          );
-        })
+        followLinks.map((link) => (
+          <li>
+            <a
+              href={link.url}
+              rel="me noopener"
+              class="flex min-h-16 items-center gap-3 rounded-md bg-desk-deep px-4 font-display text-lg font-bold hover:underline focus-visible:underline"
+            >
+              <SocialIcon id={link.id} />
+              {link.name}
+            </a>
+          </li>
+        ))
       }
     </ul>
     <nav aria-label="Legal" class="mt-10 text-sm">

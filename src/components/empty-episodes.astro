@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import { Calendar, SquarePlay } from '@lucide/astro';
+import { Calendar } from '@lucide/astro';
 import { cast } from '../lib/cast.ts';
 import { rooms } from '../lib/office.ts';
 import { youtubeUrl } from '../lib/site.ts';
+import SocialIcon from './social-icon.astro';
 
 interface Props {
   level: 'h2' | 'h3';
@@ -40,7 +41,7 @@ const invite = [
       }
     </dl>
     <a href={youtubeUrl} class="button mt-6">
-      <SquarePlay size={20} aria-hidden="true" /> Accept: follow on YouTube
+      <SocialIcon id="youtube" size={20} /> Accept: follow on YouTube
     </a>
   </div>
   {

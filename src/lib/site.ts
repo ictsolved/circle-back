@@ -13,6 +13,8 @@ export const followLinks = [
   { id: 'tiktok', name: 'TikTok', url: 'https://www.tiktok.com/@circlebackoffice' },
 ] as const;
 
+export type FollowLink = (typeof followLinks)[number];
+
 export const youtubeUrl = followLinks[0].url;
 
 export const pages = [
