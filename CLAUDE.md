@@ -25,8 +25,10 @@ and Lucide icons, served by GitHub Pages.
 - `src/styles/tokens.css` is the only place colour, spacing, radius and type values are written.
   Light and dark are two values of one name. Static files that cannot read CSS variables (icons,
   manifest, `theme-color`) repeat the value.
-- No other component framework or icon set. Free and open-source dependencies, assets and fonts with
-  licences that allow commercial use. Fonts are self-hosted.
+- No other component framework or icon set. The one exception is the follow links' brand logos
+  (`src/components/social-icon.astro`), copied from Simple Icons and drawn whole in one colour. Free
+  and open-source dependencies, assets and fonts with licences that allow commercial use. Fonts are
+  self-hosted.
 - The one third-party script is Cloudflare Web Analytics (`src/lib/site.ts`), exactly as issued.
 - Structured data states only what the page shows.
 - Links in running text are underlined. A link on its own is underlined on hover and keyboard focus.
