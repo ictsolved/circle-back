@@ -281,7 +281,7 @@
 
   .phone {
     overflow: hidden;
-    border: calc(var(--spacing) * 2) solid var(--color-player);
+    border: calc(var(--spacing) * 2) solid var(--color-bezel);
     border-radius: var(--radius-lg);
     background: var(--color-player);
     box-shadow: var(--shadow-card);

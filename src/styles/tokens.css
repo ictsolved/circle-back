@@ -27,6 +27,7 @@
   --color-linda: light-dark(#f3b3a0, #70362a);
   --color-kevin: light-dark(#b6c0dc, #46537c);
   --color-player: #16100e;
+  --color-bezel: light-dark(#16100e, #3d2f26);
   --color-on-player: #fdf0d6;
   --color-shadow: light-dark(rgb(74 45 20 / 18%), rgb(0 0 0 / 45%));
 
