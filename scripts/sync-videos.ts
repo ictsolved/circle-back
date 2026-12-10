@@ -2,8 +2,10 @@
 // and does not fail the build.
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import sharp from 'sharp';
 import { mergeVideos, parseFeed, type Video } from '../src/lib/feed.ts';
 import { channelId } from '../src/lib/site.ts';
+import { verticalFrame } from '../src/lib/thumbnail.ts';
 
 const listFile = new URL('../src/data/videos.json', import.meta.url);
 const thumbnailFolder = new URL('../src/assets/thumbs/', import.meta.url);
@@ -19,6 +21,12 @@ async function download(url: string): Promise<Response> {
   return response;
 }
 
+async function vertical(picture: Buffer): Promise<Buffer> {
+  const { width, height } = await sharp(picture).metadata();
+  const frame = verticalFrame(width, height);
+  return frame ? sharp(picture).extract(frame).jpeg({ quality: 90 }).toBuffer() : picture;
+}
+
 async function saveThumbnail(video: Video): Promise<void> {
   const file = new URL(`${video.id}.jpg`, thumbnailFolder);
   if (existsSync(file)) {
@@ -27,7 +35,7 @@ async function saveThumbnail(video: Video): Promise<void> {
   for (const name of thumbnailNames) {
     try {
       const response = await download(`https://i.ytimg.com/vi/${video.id}/${name}.jpg`);
-      await writeFile(file, Buffer.from(await response.arrayBuffer()));
+      await writeFile(file, await vertical(Buffer.from(await response.arrayBuffer())));
       return;
     } catch (error) {
       console.warn(`::warning::Thumbnail not saved: ${String(error)}`);
