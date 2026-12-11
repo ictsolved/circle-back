@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Daily, after the show's usual posting time.
-    - cron: "23 18 * * *"
+    # Hourly after the show's usual posting time (17:00 UTC). GitHub starts scheduled runs hours
+    # late and sometimes drops one, so a single daily run can miss a day. Syncing is idempotent.
+    - cron: "23 17-23 * * *"
   workflow_dispatch:
 
 permissions:
