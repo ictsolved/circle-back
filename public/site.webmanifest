@@ -1,0 +1,14 @@
+{
+  "name": "Circle Back",
+  "short_name": "Circle Back",
+  "description": "A daily animated office comedy.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbf3e2",
+  "theme_color": "#d58f37",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+import { type CastMember, castMember } from '../lib/cast.ts';
+import RingedPortrait from './ringed-portrait.astro';
+
+interface Props {
+  title: string;
+  host: CastMember['id'];
+}
+
+const { title, host } = Astro.props;
+---
+
+<div class="wall border-b-[length:var(--desk-edge-height)] border-desk-edge">
+  <div class="shell grid items-end gap-x-10 md:grid-cols-[minmax(0,1fr)_auto]">
+    <div class="pt-10 pb-6 md:self-center md:py-14">
+      <h1 class="text-3xl">{title}</h1>
+      <p class="mt-5 max-w-prose text-lg font-medium"><slot /></p>
+    </div>
+    <RingedPortrait member={castMember(host)} class="mx-auto w-48 md:mt-6 md:w-72" />
+  </div>
+</div>

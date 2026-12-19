@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { Play } from '@lucide/astro';
+import { formatDate, type ListedVideo } from '../lib/videos.ts';
+
+interface Props {
+  video: ListedVideo;
+  level: 'h2' | 'h3';
+}
+
+const { video, level: Heading } = Astro.props;
+---
+
+<article>
+  <div class="phone">
+    <div class="player">
+      <a
+        href={video.url}
+        data-video={video.id}
+        data-title={video.heading}
+        aria-label={`Play ${video.heading}`}
+        class="group flex items-center justify-center"
+      >
+        {
+          video.thumbnail && (
+            <Image
+              src={video.thumbnail}
+              alt=""
+              widths={[240, 360, 480]}
+              sizes="(min-width: 40rem) 18rem, 20rem"
+              class="absolute inset-0 size-full"
+            />
+          )
+        }
+        <span class="relative flex size-16 items-center justify-center rounded-pill bg-button text-on-button shadow-card group-hover:scale-110 motion-safe:transition-transform">
+          <Play size={26} fill="currentColor" aria-hidden="true" />
+        </span>
+      </a>
+    </div>
+  </div>
+  <Heading class="mt-3 text-lg">{video.heading}</Heading>
+  <p class="text-sm text-muted">
+    <time datetime={video.publishedAt}>{formatDate(video.publishedAt)}</time>
+    · <a class="link" href={video.url} aria-label={`Watch ${video.heading} on YouTube`}>YouTube</a>
+  </p>
+</article>

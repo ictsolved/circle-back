@@ -1,0 +1,30 @@
+---
+import type { CastMember } from '../lib/cast.ts';
+import CastFigure from './cast-figure.astro';
+import Ring from './ring.astro';
+
+interface Props {
+  member: CastMember;
+  class?: string;
+}
+
+const { member, class: className } = Astro.props;
+---
+
+<div
+  class:list={['ringed rounded-md', className]}
+  role="group"
+  aria-label={member.name}
+  tabindex="0"
+  data-lively
+  data-arrives
+>
+  <Ring class="loop-arrive" />
+  <CastFigure
+    member={member}
+    alt={member.look}
+    sizes="(min-width: 48rem) 15rem, 10rem"
+    frames={['blink']}
+    priority
+  />
+</div>

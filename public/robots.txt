@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://circleback.saradgajurel.com.np/sitemap.xml

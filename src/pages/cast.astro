@@ -1,0 +1,42 @@
+---
+import CastFile from '../components/cast-file.astro';
+import PageIntro from '../components/page-intro.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { cast, sides } from '../lib/cast.ts';
+import { characterData } from '../lib/structured-data.ts';
+
+const site = Astro.site ?? Astro.url;
+---
+
+<BaseLayout
+  title="The cast: Neha, Sanjay, Aman, Varun, Derek, Linda and Kevin | Circle Back"
+  description="Meet the characters of Circle Back: Neha, Sanjay, Aman and Varun in the office, and Derek, Linda and Kevin overseas, mostly on calls."
+  breadcrumb="Cast"
+  structuredData={[characterData(site, cast)]}
+>
+  <PageIntro title="The cast" host="linda">
+    Four people in the office and three overseas who reach them mostly on calls. Press the button
+    on a file to see how that one takes the news.
+  </PageIntro>
+  {
+    sides.map(({ side, name, members }, sideIndex) => (
+      <section
+        class:list={['shell py-14 md:py-20', sideIndex > 0 && 'border-t border-line']}
+        aria-labelledby={side}
+      >
+        <h2 id={side} class="text-2xl">
+          {name}
+        </h2>
+        <div class="mt-12 flex flex-col gap-20 md:mt-16 md:gap-28">
+          {members.map((member, index) => (
+            <CastFile member={member} flipped={index % 2 === 1} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<script>
+  import '../scripts/reactions.ts';
+</script>

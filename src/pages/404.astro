@@ -1,0 +1,27 @@
+---
+import RingedPortrait from '../components/ringed-portrait.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { castMember } from '../lib/cast.ts';
+
+const neha = castMember('neha');
+const unimpressed = { ...neha, look: 'Neha, unimpressed' };
+---
+
+<BaseLayout
+  title="Page not found | Circle Back"
+  description="This page does not exist on the Circle Back website."
+  indexed={false}
+>
+  <div class="wall border-b-[length:var(--desk-edge-height)] border-desk-edge">
+    <div class="shell grid items-end gap-6 pt-14 md:grid-cols-2">
+      <div class="md:self-center md:pb-14">
+        <h1 class="text-3xl">404: not on the agenda</h1>
+        <p class="mt-5 max-w-md text-lg font-medium">
+          This page does not exist. Neha has checked, and she would like it noted that it was not her.
+        </p>
+        <a href="/" class="button mt-7">Back to the home page</a>
+      </div>
+      <RingedPortrait member={unimpressed} class="mx-auto w-64 md:w-80" />
+    </div>
+  </div>
+</BaseLayout>
