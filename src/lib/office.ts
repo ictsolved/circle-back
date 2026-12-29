@@ -21,13 +21,13 @@ export const rooms: readonly Room[] = [
   {
     name: 'The meeting room',
     note: 'Glass walls, a roadmap on the screen and no way out.',
-    alt: 'Sanjay, Aman and Neha at the meeting table, under a roadmap screen',
+    alt: 'Sanjay, Aman and Neha at the meeting table, a chart on the screen behind them',
     image: meetingRoom,
   },
   {
     name: 'The pantry',
     note: 'Tea first. Label your food.',
-    alt: 'Aman with his notebook and Neha at the pantry counter, a coffee machine and a water cooler behind them',
+    alt: 'Aman and Neha at the pantry counter, a coffee machine and a water cooler behind them',
     image: pantry,
   },
   {
