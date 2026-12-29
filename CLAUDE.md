@@ -1,7 +1,7 @@
 # Circle Back website
 
 The website of Circle Back, a daily animated office comedy, at
-https://circleback.saradgajurel.com.np. Astro (static output), Tailwind 4, TypeScript, Biome, pnpm
+https://circleback.zetabud.com. Astro (static output), Tailwind 4, TypeScript, Biome, pnpm
 and Lucide icons, served by GitHub Pages.
 
 ## Rules

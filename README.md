@@ -1,6 +1,6 @@
 # Circle Back website
 
-https://circleback.saradgajurel.com.np
+https://circleback.zetabud.com
 
     pnpm install
     pnpm dev     # http://localhost:4321

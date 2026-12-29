@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://circleback.saradgajurel.com.np',
+  site: 'https://circleback.zetabud.com',
   // Links, canonicals and the sitemap use the trailing slash that GitHub Pages serves without a
   // redirect. Addresses without it still resolve, and unknown ones reach the site's own 404 page.
   trailingSlash: 'ignore',
