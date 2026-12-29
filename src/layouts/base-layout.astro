@@ -18,10 +18,9 @@ interface Props {
   // The name used in breadcrumbs; the home page and the 404 page have none.
   breadcrumb?: string;
   structuredData?: JsonLd[];
-  indexed?: boolean;
 }
 
-const { title, description, breadcrumb, structuredData = [], indexed = true } = Astro.props;
+const { title, description, breadcrumb, structuredData = [] } = Astro.props;
 const site = Astro.site ?? Astro.url;
 const path = Astro.url.pathname;
 const canonical = new URL(path, site).href;
@@ -42,7 +41,8 @@ const jsonLd = serialiseJsonLd([
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <!-- Crawling stays allowed in robots.txt: a crawler that cannot open the page never sees this. -->
+    <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
